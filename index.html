@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لحظة: موقع هدية باسمها</title>
+<meta name="description" content="موقع كامل باسمها، فيه صوركم وأغنيتكم وكلامك. اختار الشكل، اكتب الأسماء، واطلبه على واتساب.">
+<meta name="theme-color" content="#ffd3d9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c40f2e' d='M12 21S3 15 3 8.700A4.900 4.900 0 0 1 12 6a4.900 4.900 0 0 1 9 2.700C21 15 12 21 12 21z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home">
+  <header>
+    <img class="logo" src="media/logo.webp" alt="لحظة" width="233" height="256">
+    <a class="ask" data-ask target="_blank" rel="noopener">اسألني على واتساب</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="say">
+        <h1>موقع كامل باسمها</h1>
+        <p>فيه صوركم وأغنيتكم وكلامك. تبعتهولها في لينك، وتفتحه من موبايلها.</p>
+        <button class="btn" type="button" data-order id="cta">اطلبه بـ <span data-price></span></button>
+      </div>
+      <div class="hero3d" id="hero3d"></div>
+    </section>
+
+    <section class="shapes" id="shapes">
+      <h2>اختار الشكل اللي يعجبها</h2>
+      <p class="sub">لفّه بصباعك، ودوس عليه تتفرج.</p>
+      <div class="list" id="grid"></div>
+    </section>
+
+    <section class="how">
+      <h2>بتطلب إزاي؟</h2>
+      <ol>
+        <li><img class="ic" src="3d/icon1.webp" alt="" width="300" height="300" loading="lazy"><b>اختار الشكل</b><span>واكتب اسمك واسمها.</span></li>
+        <li><img class="ic" src="3d/icon2.webp" alt="" width="300" height="300" loading="lazy"><b>حوّل <i data-price></i></b><span>وارفع صورة التحويل.</span></li>
+        <li><img class="ic" src="3d/icon3.webp" alt="" width="300" height="300" loading="lazy"><b>ابعت الطلب على واتساب</b><span>ومعاه صوركم وأغنيتكم والكلام اللي نفسك تقوله.</span></li>
+      </ol>
+      <p class="after">بعدها بعملك الموقع، وتشوفه إنت الأول قبل ما تبعتهولها.</p>
+    </section>
+
+    <section class="faq">
+      <h2>عندك سؤال؟</h2>
+      <details><summary>هي محتاجة تنزّل حاجة؟</summary><p>لأ. بتدوس على اللينك والموقع بيفتح على موبايلها على طول.</p></details>
+      <details><summary>أبعت الصور والأغنية فين؟</summary><p>على واتساب، في نفس الشات اللي هتبعت فيه الطلب.</p></details>
+      <details><summary>هشوفه قبلها؟</summary><p>آه. بتشوفه وتقول رأيك، وبعدها تبعتهولها.</p></details>
+      <details><summary>ينفع يبقى بباسوورد؟</summary><p>آه. يوم ما اتقابلتوا، أو أي تاريخ محدش يعرفه غيركم.</p></details>
+    </section>
+  </main>
+
+  <footer><img class="logo" src="media/logo.webp" alt="" width="233" height="256"><a class="ask" data-ask target="_blank" rel="noopener">اسألني على واتساب</a><a class="ask" id="ig" target="_blank" rel="noopener" hidden>إنستجرام</a></footer>
+</div>
+
+<div class="bar" id="bar"><span data-price></span><button class="btn" type="button" data-order>اطلب دلوقتي</button></div>
+
+<!-- a gift, full screen -->
+<div class="look" id="look" role="dialog" aria-modal="true" aria-labelledby="lt" tabindex="-1" hidden>
+  <video id="lv" muted loop playsinline preload="none"></video>
+  <button class="x" type="button" data-back aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="cap"><h2 id="lt"></h2><p id="lp"></p><button class="btn" type="button" id="take">عايز ده</button></div>
+</div>
+
+<!-- the order, one question at a time -->
+<div class="order" id="order" role="dialog" aria-modal="true" aria-label="الطلب" tabindex="-1" hidden>
+  <form id="f" novalidate>
+    <div class="top">
+      <button type="button" class="bk" data-back><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>رجوع</button>
+      <span id="count"></span>
+      <div class="prog"><i id="prog"></i></div>
+    </div>
+
+    <div class="body" id="body">
+      <section data-step="1">
+        <h2>اختار الشكل</h2>
+        <div class="pick" id="pick"></div>
+      </section>
+
+      <section data-step="2" hidden>
+        <h2>الهدية لمين؟</h2>
+        <button type="button" class="mine" id="mine"><i id="mimg"></i><span id="mtxt"></span><u>غيّر</u></button>
+        <label>اسمها<input id="her" type="text" maxlength="20" autocomplete="off" enterkeyhint="next"></label>
+        <label>اسمك<input id="me" type="text" maxlength="24" autocomplete="off" enterkeyhint="done"></label>
+        <fieldset><legend>المناسبة (لو فيه)</legend><div class="chips" id="why"></div></fieldset>
+      </section>
+
+      <section data-step="3" hidden>
+        <h2>حوّل <span data-price></span></h2>
+        <p class="lab">على الرقم ده</p>
+        <div class="num"><bdi dir="ltr" data-pay></bdi><button type="button" id="copy">انسخ</button></div>
+        <p class="lab">بعد ما تحوّل، ارفع صورة التحويل</p>
+        <label class="shot" id="shotbox"><input id="shot" type="file" accept="image/*"><img id="pv" alt="صورة التحويل" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7.500 9.500 12 5l4.500 4.500M5 19h14"/></svg><span id="shott">اختار الصورة</span></label>
+      </section>
+
+      <section data-step="4" hidden>
+        <div id="a1">
+          <h2>آخر خطوة</h2>
+          <p class="big">الرسالة مكتوبة جاهزة. افتح واتساب ودوس إرسال، وبعدها ارجع هنا.</p>
+          <pre id="msg"></pre>
+          <a class="btn wide" id="wa" rel="noopener">ابعت الطلب على واتساب</a>
+          <button type="button" class="plain" id="nowa">واتساب ما فتحش؟</button>
+          <p class="tip" id="nowat" role="status" hidden></p>
+        </div>
+        <div id="a2" hidden>
+          <h2>فاضل صورة التحويل</h2>
+          <p class="big" id="a2t"></p>
+          <button type="button" class="btn wide" id="img">ابعت الصورة</button>
+          <p class="tip" id="imgt" role="status" hidden></p>
+          <button type="button" class="btn wide soft" id="fin">بعتّها خلاص</button>
+          <button type="button" class="plain" id="re">الرسالة ما اتبعتتش؟ ارجعلها</button>
+        </div>
+        <div id="a3" hidden>
+          <svg class="yes" viewBox="0 0 60 60" aria-hidden="true"><path class="h" d="M30 53S6 38 6 21.500A13 13 0 0 1 30 14a13 13 0 0 1 24 7.500C54 38 30 53 30 53z"/><path class="c" d="M20 28l7.500 7.500L41 22"/></svg>
+          <h2>كده طلبك كمل</h2>
+          <p class="big">ابعتلي في نفس الشات صوركم والأغنية والكلام اللي نفسك تقوله، وأنا هبدأ فيه.</p>
+          <p class="big">رقم طلبك <b id="code" dir="ltr"></b></p>
+          <button type="button" class="btn wide" id="home2">ارجع للصفحة</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="foot" id="foot"><p class="err" id="err" role="alert" hidden></p><button class="btn wide" type="submit" id="next">كمّل</button></div>
+  </form>
+</div>
+<script src="config.js"></script>
+<script src="toys.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
